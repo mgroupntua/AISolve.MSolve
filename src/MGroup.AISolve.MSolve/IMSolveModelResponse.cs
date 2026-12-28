@@ -1,4 +1,5 @@
 using MGroup.AISolve.Core;
+using MGroup.LinearAlgebra.Vectors;
 using MGroup.MSolve.AnalysisWorkflow;
 using MGroup.Solvers.LinearSystem;
 using System;
@@ -46,7 +47,7 @@ namespace MGroup.AISolve.MSolve
             analyzer.Initialize(true);
             analyzer.Solve();
 
-            return ((GlobalVector)analyzer.ChildAnalyzer.CurrentAnalysisResult).SingleVector.RawData;
+            return ((Vector)analyzer.ChildAnalyzer.CurrentAnalysisResult).RawData;
         }
     }
 }

@@ -112,8 +112,7 @@ namespace MGroup.AISolve.MSolve.Tests
         public static double GetMeanValueOfMonitoredNode(Node monitorNode, IAlgebraicModel algebraicModel, ISolverLogger solverLogger, double[] solutionValues)
         {
             //int numIterations = solverLogger.GetNumIterationsOfIterativeAlgorithm(0);
-            var solutionVector = (GlobalVector)algebraicModel.CreateZeroVector();
-            solutionVector.SingleVector = Vector.CreateFromArray(solutionValues);
+            var solutionVector = (Vector)algebraicModel.CreateZeroVector();
             return algebraicModel.ExtractSingleValue(solutionVector, monitorNode, StructuralDof.TranslationZ);
         }
 
